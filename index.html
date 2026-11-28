@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiwoo Brian Suh</title>
+<meta name="description" content="Jiwoo Brian Suh — Integrated M.S./Ph.D. student at KAIST working on signal and power integrity, high-speed SerDes design, and advanced packaging.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c1d21;
+    --muted: #5d6170;
+    --faint: #8a8f9c;
+    --line: #e4e5ea;
+    --bg: #fcfcfb;
+    --accent: #1f4e8c;
+    --accent-soft: #eaf0f8;
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: "Inter", -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8e9ec; --muted: #a9adb8; --faint: #7d8290; --line: #2c2f36;
+      --bg: #141518; --accent: #8fb4e8; --accent-soft: #1c2533;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 880px; margin: 0 auto; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .nav-name { font-family: var(--serif); font-weight: 600; font-size: 17px; color: var(--ink); }
+  .nav-links { display: flex; gap: 22px; font-size: 14px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+  main { max-width: 880px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* hero */
+  .hero {
+    display: grid; grid-template-columns: 168px 1fr; gap: 40px;
+    align-items: start; padding: 64px 0 48px;
+  }
+  .avatar {
+    width: 168px; height: 168px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 52px; font-weight: 600;
+    object-fit: cover;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 600; font-size: 40px;
+    line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em;
+  }
+  .role { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
+  .hero p.bio { margin: 0 0 20px; max-width: 60ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .tag {
+    font-size: 13px; padding: 4px 11px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 500;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 500; padding: 7px 14px;
+    border: 1px solid var(--line); border-radius: 8px; color: var(--ink);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .btn svg { width: 15px; height: 15px; }
+
+  /* sections */
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: var(--serif); font-weight: 600; font-size: 24px;
+    margin: 0 0 24px;
+  }
+  .entry {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 24px;
+    margin-bottom: 22px;
+  }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-title { font-weight: 600; }
+  .entry-date { color: var(--faint); font-size: 14px; white-space: nowrap; text-align: right; }
+  .entry-sub { color: var(--muted); font-size: 15px; grid-column: 1 / -1; }
+  .entry ul { grid-column: 1 / -1; margin: 8px 0 0; padding-left: 20px; }
+  .entry li { margin-bottom: 4px; }
+  .entry li::marker { color: var(--faint); }
+
+  /* publications */
+  .pubs { list-style: none; padding: 0; margin: 0; }
+  .pub { display: grid; grid-template-columns: 44px 1fr; gap: 12px; margin-bottom: 20px; }
+  .pub-id { font-size: 13px; font-weight: 600; color: var(--accent); padding-top: 2px; }
+  .pub-title { font-weight: 600; display: block; margin-bottom: 2px; }
+  .pub-authors { color: var(--muted); font-size: 15px; }
+  .pub-authors .me { color: var(--ink); font-weight: 600; }
+  .pub-venue { font-size: 14px; color: var(--faint); font-style: italic; }
+  .badge {
+    font-style: normal; font-size: 12px; font-weight: 500;
+    padding: 1px 8px; border-radius: 4px; margin-left: 6px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  .note { font-size: 13px; color: var(--faint); margin-top: 8px; }
+
+  /* two-col misc */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  dl { margin: 0; }
+  dt { font-weight: 600; font-size: 14px; color: var(--muted); margin-top: 12px; }
+  dt:first-child { margin-top: 0; }
+  dd { margin: 2px 0 0; }
+
+  footer {
+    max-width: 880px; margin: 0 auto; padding: 24px;
+    border-top: 1px solid var(--line); color: var(--faint); font-size: 13px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 40px; }
+    .avatar { width: 120px; height: 120px; font-size: 38px; }
+    h1 { font-size: 32px; }
+    .entry { grid-template-columns: 1fr; }
+    .entry-date { text-align: left; }
+    .grid2 { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="#">Jiwoo Brian Suh</a>
+    <div class="nav-links">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="cv.pdf">CV</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <!-- To use a photo: save it as photo.jpg in this folder and replace the div below with
+         <img class="avatar" src="photo.jpg" alt="Jiwoo Brian Suh"> -->
+    <div class="avatar" aria-hidden="true">JS</div>
+    <div>
+      <h1>Jiwoo Brian Suh</h1>
+      <p class="role">Integrated M.S./Ph.D. Student · Graduate School of Mobility, KAIST<br>
+        Advisor: Prof. Seungyoung Ahn</p>
+      <p class="bio">My research focuses on high-speed interconnect design and SI/PI co-analysis,
+        spanning IC-level to package and system-level architectures for high-bandwidth,
+        reliable computing systems.</p>
+      <div class="tags">
+        <span class="tag">Signal &amp; Power Integrity</span>
+        <span class="tag">High-Speed SerDes</span>
+        <span class="tag">Advanced Packaging</span>
+      </div>
+      <div class="links">
+        <a class="btn" href="mailto:jiwoo.suh@kaist.ac.kr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Email</a>
+        <a class="btn" href="http://www.linkedin.com/in/jiwoo-brian-suh-b1905a439" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          LinkedIn</a>
+        <a class="btn" href="cv.pdf" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg>
+          CV (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="research">
+    <h2>Research Experience</h2>
+    <div class="entry">
+      <div class="entry-title">Undergraduate Researcher, High-Speed I/O Circuit Design</div>
+      <div class="entry-date">Jan. 2026</div>
+      <div class="entry-sub">Pohang University of Science and Technology (POSTECH), Pohang, Korea</div>
+      <ul>
+        <li>Designed a 20 Gb/s 64:1 serializer in 28 nm CMOS using a 4-phase clock architecture, reducing power consumption by ~55% compared to a conventional 2:1 tree structure.</li>
+        <li>Designed and laid out a 4-bit binary-weighted RC bank CTLE in 28 nm CMOS, improving eye height from 144 mV to 452 mV over an 11 dB-loss channel in post-layout simulation.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <ol class="pubs">
+      <li class="pub">
+        <span class="pub-id">C.2</span>
+        <div>
+          <span class="pub-title">A Power Efficient 20Gb/s 64:1 Serializer Using 4-Phase Clock Architecture in 28nm CMOS</span>
+          <div class="pub-authors"><span class="me">Jiwoo Brian Suh</span></div>
+          <div class="pub-venue">IEIE Summer Conference 2026 <span class="badge">Oral</span><span class="badge">in Korean</span></div>
+        </div>
+      </li>
+      <li class="pub">
+        <span class="pub-id">C.1</span>
+        <div>
+          <span class="pub-title">A Binary-Weighted RC Bank CTLE for High-Speed Wireline Receiver Applications</span>
+          <div class="pub-authors">Sungbin An, Minjae Kwon, Hangang Cho, and <span class="me">Jiwoo Brian Suh</span></div>
+          <div class="pub-venue">IEIE Summer Conference 2026 <span class="badge">Poster</span></div>
+        </div>
+      </li>
+    </ol>
+    <p class="note">C = Conference</p>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="entry-title">Korea Advanced Institute of Science and Technology (KAIST)</div>
+      <div class="entry-date">Mar. 2027 – Present</div>
+      <div class="entry-sub">Integrated M.S. and Ph.D. Program, Graduate School of Mobility · Advisor: Seungyoung Ahn</div>
+    </div>
+    <div class="entry">
+      <div class="entry-title">Chung-Ang University (CAU)</div>
+      <div class="entry-date">Feb. 2027</div>
+      <div class="entry-sub">B.S. in Electronic &amp; Electrical Engineering</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Academic Projects</h2>
+    <div class="entry">
+      <div class="entry-title">AI Semiconductor Circuit Design Project</div>
+      <div class="entry-date">Sep. – Dec. 2025</div>
+      <div class="entry-sub">Seoul National University</div>
+      <ul>
+        <li>Designed the core datapath of a 16-bit microprocessor, including the ALU and Register File, from transistor-level schematic to full-custom layout, verified through DRC/LVS and post-layout simulation.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-title">Process and Device Simulation Using TCAD</div>
+      <div class="entry-date">Jul. – Aug. 2025</div>
+      <div class="entry-sub">Seoul National University</div>
+      <ul>
+        <li>Simulated the fabrication process and device characteristics of planar, recessed, and buried channel DRAM cell transistors in Synopsys Sentaurus TCAD, analyzing short-channel effects and leakage.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="honors">
+    <h2>Honors &amp; Awards</h2>
+    <div class="entry">
+      <div class="entry-title">Semiconductor-Specialized University Program Scholarship</div>
+      <div class="entry-date">Oct. 2025 – Sep. 2026</div>
+      <div class="entry-sub">Funded by the Ministry of Education</div>
+    </div>
+    <div class="entry">
+      <div class="entry-title">Academic Excellence Scholarship</div>
+      <div class="entry-date">Mar. 2022, Mar. 2026</div>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="grid2">
+      <div>
+        <h2>Skills</h2>
+        <dl>
+          <dt>Programming</dt><dd>C/C++, Python, Verilog, MATLAB</dd>
+          <dt>EDA Tools</dt><dd>Cadence Virtuoso, Spectre, LTSpice, Synopsys Sentaurus TCAD</dd>
+          <dt>Languages</dt><dd>Korean (Native), English (Fluent; TOEIC 940, OPIc AL)</dd>
+        </dl>
+      </div>
+      <div>
+        <h2>Beyond Research</h2>
+        <dl>
+          <dt>Military Service · Aug. 2022 – Feb. 2024</dt>
+          <dd>Sergeant, Satellite Communications Operator, Republic of Korea Army. Operated and maintained military satellite communication systems, monitoring RF link quality.</dd>
+          <dt>CAUON Running Club</dt>
+          <dd>Vice President of a 150-member club. Finished the 2024 JTBC Full Marathon.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Jiwoo Brian Suh</span>
+  <span>Last updated: Nov. 2026</span>
+</footer>
+
+</body>
+</html>
